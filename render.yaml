@@ -1,0 +1,35 @@
+# render.yaml — a Render "Blueprint": describes the service so Render can
+# create it for you (Render dashboard -> New -> Blueprint -> pick this repo).
+#
+# Render can't run our local Docker Qdrant, so in production we use
+# Qdrant Cloud (free 1 GB cluster: https://cloud.qdrant.io). Same code,
+# just a different QDRANT_URL + QDRANT_API_KEY.
+services:
+  - type: web
+    name: docchat
+    runtime: node
+    plan: free            # free tier sleeps after ~15 min idle; first visit then takes ~1 min
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # sync: false = Render asks you to type the value in its dashboard.
+      # Secrets never go in this file or in git.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: QDRANT_COLLECTION
+        value: documents
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4.1-mini
+      - key: MAX_ANSWER_TOKENS
+        value: "400"

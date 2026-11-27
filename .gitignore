@@ -1,0 +1,7 @@
+node_modules/
+.env
+qdrant_storage/
+.claude/
+
+# Test documents (large and/or not mine to publish). Upload them through the UI instead.
+*.pdf

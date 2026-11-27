@@ -1,0 +1,11 @@
+# Runs Qdrant (the vector database) locally.
+# Start:  docker compose up -d     Dashboard: http://localhost:6333/dashboard
+# Stop:   docker compose down      (your data stays in ./qdrant_storage)
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333" # REST API (what our code uses)
+      - "6334:6334" # gRPC API (faster, not used here)
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
